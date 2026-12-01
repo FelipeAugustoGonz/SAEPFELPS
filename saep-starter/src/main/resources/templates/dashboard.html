@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: sidebar('dashboard')}"></nav>
+
+    <main class="content flex-grow-1 p-4">
+        <h1 class="h3 mb-1">Dashboard</h1>
+        <p class="text-muted">Olá, <strong th:text="${usuarioNome}">Usuário</strong>! Resumo da biblioteca:</p>
+
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+                <div class="card card-indicador h-100"><div class="card-body">
+                    <div class="text-muted small">Alunos cadastrados</div>
+                    <div class="numero" th:text="${totalAlunos}">0</div>
+                </div></div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card card-indicador h-100"><div class="card-body">
+                    <div class="text-muted small">Livros cadastrados</div>
+                    <div class="numero" th:text="${totalLivros}">0</div>
+                </div></div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card card-indicador h-100"><div class="card-body">
+                    <div class="text-muted small">Empréstimos ativos</div>
+                    <div class="numero text-primary" th:text="${emprestimosAtivos}">0</div>
+                </div></div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="card card-indicador h-100"><div class="card-body">
+                    <div class="text-muted small">Empréstimos atrasados</div>
+                    <div class="numero text-danger" th:text="${emprestimosAtrasados}">0</div>
+                </div></div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a th:href="@{/emprestimos/novo}" class="btn btn-primary">Novo empréstimo</a>
+            <a th:href="@{/emprestimos(filtro='atrasados')}" class="btn btn-outline-danger">Ver atrasados</a>
+            <a th:href="@{/alunos/novo}" class="btn btn-outline-secondary">Novo aluno</a>
+            <a th:href="@{/livros/novo}" class="btn btn-outline-secondary">Novo livro</a>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

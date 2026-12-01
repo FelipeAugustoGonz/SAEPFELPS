@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Empréstimos')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: sidebar('emprestimos')}"></nav>
+
+    <main class="content flex-grow-1 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Empréstimos</h1>
+            <a th:href="@{/emprestimos/novo}" class="btn btn-primary">Novo empréstimo</a>
+        </div>
+
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+        <ul class="nav nav-pills mb-3">
+            <li class="nav-item"><a class="nav-link" th:classappend="${filtro == 'todos'} ? 'active'" th:href="@{/emprestimos(filtro='todos')}">Todos</a></li>
+            <li class="nav-item"><a class="nav-link" th:classappend="${filtro == 'ativos'} ? 'active'" th:href="@{/emprestimos(filtro='ativos')}">Ativos</a></li>
+            <li class="nav-item"><a class="nav-link" th:classappend="${filtro == 'atrasados'} ? 'active'" th:href="@{/emprestimos(filtro='atrasados')}">Atrasados</a></li>
+            <li class="nav-item"><a class="nav-link" th:classappend="${filtro == 'concluidos'} ? 'active'" th:href="@{/emprestimos(filtro='concluidos')}">Concluídos</a></li>
+        </ul>
+
+        <div class="card"><div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Aluno</th>
+                    <th>Matrícula</th>
+                    <th>Livro</th>
+                    <th>Empréstimo</th>
+                    <th>Devolução prevista</th>
+                    <th>Devolução real</th>
+                    <th>Status</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${emprestimos}">
+                    <td th:text="${e.id}">1</td>
+                    <td th:text="${e.aluno.nome}">Aluno</td>
+                    <td th:text="${e.aluno.matricula}">2024001</td>
+                    <td th:text="${e.livro.titulo}">Livro</td>
+                    <td th:text="${#temporals.format(e.dataEmprestimo, 'dd/MM/yyyy')}">01/01/2026</td>
+                    <td th:text="${#temporals.format(e.dataDevolucaoPrevista, 'dd/MM/yyyy')}">08/01/2026</td>
+                    <td th:text="${e.dataDevolucaoReal != null} ? ${#temporals.format(e.dataDevolucaoReal, 'dd/MM/yyyy')} : '-'">-</td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${e.atrasado} ? 'text-bg-danger' : (${e.status == 'DEVOLVIDO'} ? 'text-bg-success' : 'text-bg-primary')"
+                              th:text="${e.statusExibicao}">ATIVO</span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <th:block th:if="${e.status == 'ATIVO'}">
+                            <form th:action="@{/emprestimos/{id}/devolver(id=${e.id})}" method="post" class="d-inline"
+                                  data-confirmar="Confirmar a devolução deste livro?">
+                                <button type="submit" class="btn btn-sm btn-success">Devolver</button>
+                            </form>
+                            <a th:href="@{/emprestimos/{id}/previsao(id=${e.id})}" class="btn btn-sm btn-outline-primary">Alterar prazo</a>
+                        </th:block>
+                        <form th:action="@{/emprestimos/{id}/excluir(id=${e.id})}" method="post" class="d-inline"
+                              data-confirmar="Deseja realmente excluir este empréstimo?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(emprestimos)}">
+                    <td colspan="9" class="text-center text-muted py-4">Nenhum empréstimo encontrado.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div></div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

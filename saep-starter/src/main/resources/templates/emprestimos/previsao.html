@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Alterar prazo')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: sidebar('emprestimos')}"></nav>
+
+    <main class="content flex-grow-1 p-4">
+        <h1 class="h3 mb-3">Alterar data de devolução prevista</h1>
+
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+        <div class="card" style="max-width: 560px;"><div class="card-body">
+            <dl class="row mb-3">
+                <dt class="col-sm-4">Aluno</dt>
+                <dd class="col-sm-8" th:text="${emprestimo.aluno.nome}">Aluno</dd>
+                <dt class="col-sm-4">Livro</dt>
+                <dd class="col-sm-8" th:text="${emprestimo.livro.titulo}">Livro</dd>
+                <dt class="col-sm-4">Empréstimo em</dt>
+                <dd class="col-sm-8" th:text="${#temporals.format(emprestimo.dataEmprestimo, 'dd/MM/yyyy')}">01/01/2026</dd>
+            </dl>
+
+            <form th:action="@{/emprestimos/{id}/previsao(id=${emprestimo.id})}" method="post">
+                <div class="mb-3">
+                    <label for="novaData" class="form-label">Nova data de devolução prevista *</label>
+                    <input type="date" id="novaData" name="novaData" class="form-control" required
+                           th:value="${emprestimo.dataDevolucaoPrevista}">
+                </div>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+                <a th:href="@{/emprestimos}" class="btn btn-outline-secondary">Cancelar</a>
+            </form>
+        </div></div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

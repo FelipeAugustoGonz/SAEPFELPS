@@ -1,0 +1,22 @@
+/* SAEP Starter - estilo discreto, complementa o Bootstrap */
+:root { --cor-menu: #1f2a3c; --cor-destaque: #2f6fed; }
+
+body { background: #f4f6f9; }
+
+.sidebar { background: var(--cor-menu); color: #fff; width: 100%; }
+.sidebar .brand { font-weight: 600; font-size: 1.1rem; color: #fff; text-decoration: none; }
+.sidebar .nav-link { color: #c9d3e3; border-radius: .4rem; }
+.sidebar .nav-link:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.sidebar .nav-link.active { background: var(--cor-destaque); color: #fff; }
+.sidebar .usuario { font-size: .85rem; color: #c9d3e3; }
+
+.content { min-width: 0; }
+.card-indicador .numero { font-size: 2rem; font-weight: 700; line-height: 1; }
+.table thead th a { color: inherit; text-decoration: none; }
+.table thead th a:hover { text-decoration: underline; }
+
+.login-box { max-width: 380px; margin: 8vh auto; }
+
+@media (min-width: 768px) {
+  .sidebar { width: 240px; min-height: 100vh; flex-shrink: 0; }
+}

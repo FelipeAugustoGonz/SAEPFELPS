@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · Biblioteca Escolar'">Biblioteca Escolar</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- MENU LATERAL: uso -> ~{fragments/layout :: sidebar('alunos')} -->
+<nav th:fragment="sidebar(ativo)" class="sidebar d-flex flex-column p-3">
+    <a th:href="@{/dashboard}" class="brand mb-3">📚 Biblioteca Escolar</a>
+    <ul class="nav nav-pills flex-column mb-3 gap-1">
+        <li><a class="nav-link" th:classappend="${ativo == 'dashboard'} ? 'active'" th:href="@{/dashboard}">Dashboard</a></li>
+        <li><a class="nav-link" th:classappend="${ativo == 'alunos'} ? 'active'" th:href="@{/alunos}">Alunos</a></li>
+        <li><a class="nav-link" th:classappend="${ativo == 'livros'} ? 'active'" th:href="@{/livros}">Livros</a></li>
+        <li><a class="nav-link" th:classappend="${ativo == 'emprestimos'} ? 'active'" th:href="@{/emprestimos}">Empréstimos</a></li>
+    </ul>
+    <div class="mt-auto">
+        <div class="usuario mb-2">Logado como<br><strong th:text="${usuarioNome}">Usuário</strong></div>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-outline-light btn-sm w-100">Sair</button>
+        </form>
+    </div>
+</nav>
+
+<!-- MENSAGENS: sucesso / erro (vêm do controller) -->
+<div th:fragment="mensagens">
+    <div th:if="${sucesso}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${sucesso}">Sucesso</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+    <div th:if="${erro}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <span th:text="${erro}">Erro</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+</div>
+
+<!-- CABEÇALHO DE COLUNA ORDENÁVEL: uso -> <th th:replace="~{fragments/layout :: ordenavel('Nome','nome','/alunos')}"></th> -->
+<table>
+<thead>
+<tr>
+<th th:fragment="ordenavel(rotulo, campo, url)">
+    <a th:href="@{${url}(q=${q},ordem=${campo},dir=${ordem == campo ? proximaDir : 'asc'})}" th:text="${rotulo}">Coluna</a>
+    <span th:if="${ordem == campo}" th:text="${dir == 'asc' ? '▲' : '▼'}"></span>
+</th>
+</tr>
+</thead>
+</table>
+
+<th:block th:fragment="scripts">
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/js/app.js}"></script>
+</th:block>
+
+</body>
+</html>

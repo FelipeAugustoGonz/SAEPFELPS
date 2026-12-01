@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Novo empréstimo')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: sidebar('emprestimos')}"></nav>
+
+    <main class="content flex-grow-1 p-4">
+        <h1 class="h3 mb-3">Novo empréstimo</h1>
+
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+        <div class="card" style="max-width: 640px;"><div class="card-body">
+            <form th:action="@{/emprestimos/salvar}" th:object="${emprestimoForm}" method="post" novalidate>
+
+                <div class="mb-3">
+                    <label for="alunoId" class="form-label">Aluno *</label>
+                    <select id="alunoId" th:field="*{alunoId}" class="form-select"
+                            th:classappend="${#fields.hasErrors('alunoId')} ? 'is-invalid'">
+                        <option value="">Selecione...</option>
+                        <option th:each="a : ${alunos}" th:value="${a.id}"
+                                th:text="|${a.nome} (${a.matricula})|">Aluno</option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{alunoId}">Erro</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="livroId" class="form-label">Livro *</label>
+                    <select id="livroId" th:field="*{livroId}" class="form-select"
+                            th:classappend="${#fields.hasErrors('livroId')} ? 'is-invalid'">
+                        <option value="">Selecione...</option>
+                        <option th:each="l : ${livros}" th:value="${l.id}"
+                                th:text="|${l.titulo} - ${l.autor} (${l.quantidadeDisponivel} disponível)|">Livro</option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{livroId}">Erro</div>
+                    <div class="form-text">Aparecem apenas livros com exemplar disponível.</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="dataEmprestimo" class="form-label">Data do empréstimo *</label>
+                        <input type="date" id="dataEmprestimo" th:field="*{dataEmprestimo}" class="form-control"
+                               th:classappend="${#fields.hasErrors('dataEmprestimo')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{dataEmprestimo}">Erro</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="dataDevolucaoPrevista" class="form-label">Devolução prevista *</label>
+                        <input type="date" id="dataDevolucaoPrevista" th:field="*{dataDevolucaoPrevista}" class="form-control"
+                               th:classappend="${#fields.hasErrors('dataDevolucaoPrevista')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{dataDevolucaoPrevista}">Erro</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Registrar empréstimo</button>
+                <a th:href="@{/emprestimos}" class="btn btn-outline-secondary">Cancelar</a>
+            </form>
+        </div></div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

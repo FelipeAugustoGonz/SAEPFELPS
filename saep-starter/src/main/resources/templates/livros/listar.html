@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Livros')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+    <nav th:replace="~{fragments/layout :: sidebar('livros')}"></nav>
+
+    <main class="content flex-grow-1 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Livros</h1>
+            <a th:href="@{/livros/novo}" class="btn btn-primary">Novo livro</a>
+        </div>
+
+        <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+        <form method="get" th:action="@{/livros}" class="row g-2 mb-3">
+            <div class="col-12 col-md-6">
+                <input type="search" name="q" th:value="${q}" class="form-control"
+                       placeholder="Buscar por título, autor ou ISBN">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-outline-primary">Buscar</button>
+                <a th:href="@{/livros}" class="btn btn-outline-secondary">Limpar</a>
+            </div>
+        </form>
+
+        <div class="card"><div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th th:replace="~{fragments/layout :: ordenavel('ID','id','/livros')}"></th>
+                    <th th:replace="~{fragments/layout :: ordenavel('Título','titulo','/livros')}"></th>
+                    <th th:replace="~{fragments/layout :: ordenavel('Autor','autor','/livros')}"></th>
+                    <th th:replace="~{fragments/layout :: ordenavel('ISBN','isbn','/livros')}"></th>
+                    <th th:replace="~{fragments/layout :: ordenavel('Categoria','categoria','/livros')}"></th>
+                    <th th:replace="~{fragments/layout :: ordenavel('Total','quantidade','/livros')}"></th>
+                    <th th:replace="~{fragments/layout :: ordenavel('Disponível','quantidadeDisponivel','/livros')}"></th>
+                    <th class="text-end">Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="l : ${livros}">
+                    <td th:text="${l.id}">1</td>
+                    <td th:text="${l.titulo}">Título</td>
+                    <td th:text="${l.autor}">Autor</td>
+                    <td th:text="${l.isbn}">ISBN</td>
+                    <td th:text="${l.categoria}">Categoria</td>
+                    <td th:text="${l.quantidade}">3</td>
+                    <td>
+                        <span class="badge" th:classappend="${l.quantidadeDisponivel > 0} ? 'text-bg-success' : 'text-bg-danger'"
+                              th:text="${l.quantidadeDisponivel > 0} ? ${l.quantidadeDisponivel} : 'Indisponível'">2</span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a th:href="@{/livros/{id}/editar(id=${l.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <form th:action="@{/livros/{id}/excluir(id=${l.id})}" method="post" class="d-inline"
+                              data-confirmar="Deseja realmente excluir este livro?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(livros)}">
+                    <td colspan="8" class="text-center text-muted py-4">Nenhum livro encontrado.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div></div>
+    </main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
